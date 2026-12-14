@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchoolDesk — Complete School Management System</title>
+<style>
+:root{--navy:#0C1533;--navy2:#172758;--active:#262E49;--bg:#F3F5F9;--card:#fff;--border:#DFE5EF;--blue:#2456E6;--amber:#FFC933;--banner:#FFF6DC;--text:#101828;--muted:#5B6B82;--track:#EEF2F8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+svg.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* LOGIN */
+#login{min-height:100dvh;background:radial-gradient(900px 520px at 50% -140px,#2b4bd8 0%,var(--navy2) 48%,var(--navy) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
+.login-card{background:#fff;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.45);width:min(440px,100%);padding:34px 30px 26px}
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+.logo-tile{width:52px;height:52px;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:26px;display:grid;place-items:center;position:relative}
+.logo-tile::after{content:"";position:absolute;bottom:8px;left:14px;right:14px;height:4px;border-radius:2px;background:var(--amber)}
+.brand h1{font-size:23px;font-weight:800;letter-spacing:-.4px}
+.brand p{color:var(--muted);font-size:13.5px}
+.seg{display:flex;background:var(--track);border-radius:12px;padding:4px;gap:4px;margin-bottom:20px}
+.seg button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(16,24,40,.12)}
+.seg svg{width:16px;height:16px}
+label{display:block;font-size:13px;font-weight:600;color:#344054;margin:0 0 6px}
+.field{margin-bottom:16px}
+.field input{width:100%;height:46px;border:1px solid var(--border);border-radius:10px;padding:0 14px;font-size:14.5px;outline:none}
+.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,86,230,.15)}
+.btn{width:100%;height:48px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-size:15.5px;font-weight:700}
+.btn-out{width:100%;height:48px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--text);font-size:15px;font-weight:600;margin-top:12px}
+.login-foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px}
+.demo-note{color:#C3CBDD;font-size:13px;margin-top:20px;text-align:center}
+.demo-note b{color:var(--amber)}
+/* APP */
+#app{display:none;min-height:100dvh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--navy);color:#C3CBDD;padding:20px 14px;display:none;flex-direction:column;z-index:20}
+.school-row{display:flex;gap:11px;align-items:center;padding:2px 6px 18px}
+.school-tile{width:42px;height:42px;border-radius:11px;background:#fff;color:var(--blue);font-weight:800;font-size:19px;display:grid;place-items:center;flex:none}
+.school-row b{color:#fff;font-size:14.5px;line-height:1.25;display:block}
+.school-row span{font-size:12px;color:#93A3C4}
+.nav-label{font-size:12px;color:#7C8DB0;margin:16px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#C3CBDD;font-size:14px;font-weight:500;padding:10px;border-radius:10px;text-align:left}
+.nav-item.on{background:var(--active);color:#fff;font-weight:700}
+.nav-item.on svg{color:var(--amber)}
+.side-foot{margin-top:auto}
+.trial-pill{background:var(--amber);color:#000;font-weight:700;font-size:13px;text-align:center;padding:9px;border-radius:10px;margin-bottom:14px}
+.user-row{display:flex;align-items:center;gap:10px;padding:0 6px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--blue);font-weight:800;display:grid;place-items:center;flex:none}
+.user-row b{color:#fff;font-size:13.5px;display:block;line-height:1.2}
+.user-row span{font-size:12px;color:#93A3C4}
+.main{padding:20px 16px 96px;max-width:1240px}
+.banner{background:var(--banner);border:1px solid #F5E2A0;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-size:14px}
+.banner button{background:var(--blue);color:#fff;border:0;font-weight:700;padding:9px 16px;border-radius:9px;flex:none}
+h2.page{font-size:29px;font-weight:800;letter-spacing:-.5px}
+.page-sub{color:var(--muted);font-size:14.5px;margin:4px 0 22px}
+.hero-card{background:linear-gradient(100deg,var(--navy2),var(--navy));color:#fff;border-radius:18px;padding:26px 24px;margin-bottom:18px}
+.hero-card h3{font-size:23px;font-weight:800;margin-bottom:5px}
+.hero-card p{color:#C3CBDD;font-size:14px;margin-bottom:18px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero-btns button{border:0;font-weight:700;font-size:14px;padding:11px 18px;border-radius:10px}
+.hb-white{background:#fff;color:var(--navy)}.hb-blue{background:var(--blue);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(16,24,40,.04)}
+.stat.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stat .num{font-size:29px;font-weight:800;letter-spacing:-.5px}
+.stat .lbl{color:var(--muted);font-size:13.5px;margin-top:2px}
+.stat.blue .lbl{color:#D6E0FF}
+.ticon{width:42px;height:42px;border-radius:11px;background:#E8EEFE;display:grid;place-items:center;margin-bottom:12px;color:var(--blue)}
+.ticon.amber{background:#FFF3D1;color:#B8860B}.ticon.green{background:#E2F5E9;color:#178A4C}.ticon.red{background:#FDE8E8;color:#D92D20}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(16,24,40,.04);margin-bottom:16px}
+.card h3{font-size:17px;font-weight:700;margin-bottom:14px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.quick button{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 14px;text-align:left;font-size:14px;font-weight:600;color:var(--text)}
+.row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #EEF2F8}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:0}
+.row b{font-size:14.5px;display:block}
+.row span{color:var(--muted);font-size:13px}
+.pill-s{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;flex:none}
+.p-green{background:#E2F5E9;color:#178A4C}.p-amber{background:#FFF3D1;color:#B8860B}.p-red{background:#FDE8E8;color:#D92D20}.p-blue{background:#E8EEFE;color:var(--blue)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input,.toolbar select{height:44px;border:1px solid var(--border);border-radius:10px;padding:0 13px;font-size:14px;background:#fff;outline:none}
+.toolbar input{flex:1;min-width:160px}
+.btn-sm{background:var(--blue);color:#fff;border:0;font-weight:700;font-size:14px;padding:0 18px;height:44px;border-radius:10px}
+.btn-ghost{background:#fff;border:1px solid var(--border);font-weight:600;font-size:14px;padding:0 16px;height:44px;border-radius:10px;color:var(--text)}
+.tabs{display:flex;background:var(--track);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px;max-width:520px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 6px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--text);box-shadow:0 2px 8px rgba(16,24,40,.12)}
+.scan-frame{border:2.5px dashed #C9D6F5;border-radius:18px;padding:38px 20px;text-align:center;margin-bottom:16px;background:#F8FAFF}
+.scan-frame .big-ic{width:74px;height:74px;border-radius:20px;background:#E8EEFE;color:var(--blue);display:grid;place-items:center;margin:0 auto 16px}
+.scan-frame .big-ic svg{width:36px;height:36px}
+.scan-frame h3{font-size:19px;margin-bottom:5px}
+.scan-frame p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.progress{height:9px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:var(--amber);border-radius:99px}
+.chat-b{max-width:82%;padding:11px 14px;border-radius:16px;font-size:14.5px;margin-bottom:10px;line-height:1.45}
+.chat-them{background:var(--track);border-bottom-left-radius:5px}
+.chat-me{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.chat-input{display:flex;gap:10px;margin-top:14px}
+.chat-input input{flex:1;height:46px;border:1px solid var(--border);border-radius:11px;padding:0 14px;font-size:14.5px;outline:none}
+.idcards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.idcards img{width:min(230px,44vw);border-radius:14px;box-shadow:0 16px 36px rgba(16,24,40,.18)}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);display:flex;z-index:20;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bottomnav button{flex:1;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:10px}
+.bottomnav button.on{color:var(--blue)}
+.screen{display:none}.screen.on{display:block}
+.login-err{color:#D92D20;font-size:13.5px;font-weight:600;min-height:20px;margin:2px 0 10px}
+.empty{color:var(--muted);font-size:14px;padding:14px 2px}
+.gate-msg{font-size:14px;font-weight:700;margin-top:12px;min-height:20px}
+.gate-msg.ok{color:#178A4C}.gate-msg.err{color:#D92D20}.gate-msg.warn{color:#B8860B}
+video#gateVideo{width:100%;max-height:320px;border-radius:14px;background:#000;display:none;margin-bottom:14px}
+.row.clickable{cursor:pointer}.chat-scroll{max-height:420px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:11px;font-size:14px;font-weight:600;display:none;z-index:50;max-width:92vw;text-align:center}
+@media(min-width:900px){
+ .sidebar{display:flex}.main{margin-left:250px;padding:34px 38px 50px}.bottomnav{display:none}
+}
+</style></head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-card">
+    <div class="brand"><div class="logo-tile">S</div><div><h1>SchoolDesk</h1><p>Complete School Management System</p></div></div>
+    <div class="seg" id="roleSeg">
+      <button class="on" data-role="Management"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Management</button>
+      <button data-role="Teacher"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>Teacher</button>
+      <button data-role="Parent"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8"/></svg>Parent</button>
+    </div>
+    <div id="staffFields"><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@school.edu" autocomplete="username"></div>
+    <div class="field"><label>Password</label><input id="password" type="password" placeholder="Your password" autocomplete="current-password"></div></div><div id="parentFields" style="display:none"><div class="field"><label>Student Role ID</label><input id="roleId" placeholder="e.g. AMA-101-7K2" style="text-transform:uppercase"></div></div><div class="login-err" id="loginErr"></div>
+    <button class="btn" id="loginBtn" onclick="doLogin()">Login</button>
+    <button class="btn-out" onclick="requestAccess()">New school? Request access</button>
+    <div class="login-foot">SchoolDesk · Made for schools</div>
+  </div>
+  <div class="demo-note">Connected to the <b>live school database</b> — sign in to continue.</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <aside class="sidebar">
+    <div class="school-row"><div class="school-tile">A</div><div><b>Ammara Girls Academy</b><span>Sakhi Sarwar</span></div></div>
+    <div class="nav-label">Every day</div>
+    <div id="sideNav"></div>
+    <div class="side-foot">
+      <div class="trial-pill">Live system</div>
+      <div class="user-row"><div class="avatar" id="userAvatar">A</div><div class="grow" style="flex:1"><b id="userName">Admin</b><span id="roleLbl">Management</span></div>
+      <button onclick="logout()" style="background:transparent;border:1px solid #34406B;border-radius:9px;color:#C3CBDD;width:36px;height:36px;display:grid;place-items:center"><svg class="ic" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="banner"><span><b>Live data</b> — connected to your school database.</span><button onclick="show('gate')">Gate Scan</button></div>
+
+    <!-- DASHBOARD -->
+    <section class="screen on" id="scr-dashboard">
+      <h2 class="page">Dashboard</h2><p class="page-sub">Today at your school, at a glance.</p>
+      <div class="hero-card"><h3 id="greeting">Assalam-o-Alaikum</h3><p id="todayLine">Monday · School is in session</p>
+        <div class="hero-btns"><button class="hb-white" onclick="show('gate')">Gate Attendance</button><button class="hb-blue" onclick="show('fees')">Collect Fees</button></div></div>
+      <div class="stats">
+        <div class="stat blue"><div class="num" id="statPresent">—</div><div class="lbl">Present Today</div></div>
+        <div class="stat"><div class="num" id="statStudents">—</div><div class="lbl">Total Students</div></div>
+        <div class="stat"><div class="num" id="statTeachers">—</div><div class="lbl">Teachers</div></div>
+        <div class="stat"><div class="num" id="statAtt">—</div><div class="lbl">Attendance</div></div>
+      </div>
+      <div class="card"><h3>Quick actions</h3><div class="quick">
+        <button onclick="show('gate')"><div class="ticon"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg></div>Gate Scan</button>
+        <button onclick="show('students')"><div class="ticon amber"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg></div>Students</button>
+        <button onclick="show('fees')"><div class="ticon green"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>Fees</button>
+        <button onclick="show('chat')"><div class="ticon"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg></div>Parent Chat</button>
+      </div></div>
+      <div class="card"><h3>Recent activity</h3><div id="recentList"><div class="empty">Loading…</div></div></div>
+    </section>
+
+    <!-- GATE -->
+    <section class="screen" id="scr-gate">
+      <h2 class="page">Gate Attendance</h2><p class="page-sub">Scan the student ID card as they arrive.</p>
+      <div class="card">
+        <div class="scan-frame">
+          <div class="big-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg></div>
+          <video id="gateVideo" playsinline muted></video><h3 id="scanState">Ready to scan</h3><p>Point the camera at the QR code on the ID card.</p>
+          <button class="btn-sm" id="camBtn" onclick="toggleCamera()">Start Camera</button><div class="gate-msg" id="gateMsg"></div>
+        </div>
+        <div class="toolbar" style="margin:0"><input id="manualId" placeholder="Or type Role ID / Admission No."><button class="btn-ghost" onclick="manualMark()">Mark Present</button></div>
+      </div>
+      <div class="card"><h3>Recent scans</h3><div id="scanList"><div class="empty">Loading…</div></div></div>
+    </section>
+
+    <!-- STUDENTS -->
+    <section class="screen" id="scr-students">
+      <h2 class="page">Students &amp; ID Cards</h2><p class="page-sub">Every student, with a QR ID card ready to print.</p>
+      <div class="toolbar"><input id="stuSearch" placeholder="Search student…" oninput="renderStudents()"><select id="stuClass" onchange="renderStudents()"><option value="">All Classes</option></select><button class="btn-ghost" onclick="loadAll(true)">Refresh</button></div>
+      <div class="card" style="padding:8px 22px"><div id="studentList"><div class="empty">Loading…</div></div></div>
+      <div class="card"><h3>Student ID card — front &amp; back</h3>
+        <div class="idcards"><img src="assets/card-front.png" alt="ID card front"><img src="assets/card-back.png" alt="ID card back"></div>
+      </div>
+    </section>
+
+    <!-- FEES -->
+    <section class="screen" id="scr-fees">
+      <h2 class="page">Fees</h2><p class="page-sub">Invoices, collection and defaulters — always clear.</p>
+      <div class="tabs" id="feeTabs"><button class="on" data-f="all">Invoices</button><button data-f="pending">Pending</button><button data-f="defaulters">Defaulters</button></div>
+      <div class="stats">
+        <div class="stat blue"><div class="num" id="feeCollected">—</div><div class="lbl">Collected</div><div class="progress"><i id="feeBar" style="width:0%"></i></div></div>
+        <div class="stat"><div class="num" id="feePending">—</div><div class="lbl">Pending</div></div>
+        <div class="stat"><div class="num" id="feeDue">—</div><div class="lbl">Invoices Due</div></div>
+        <div class="stat"><div class="num" id="feeConc">—</div><div class="lbl">Concession / Free</div></div>
+      </div>
+      <div class="card" style="padding:8px 22px"><div id="feeList"><div class="empty">Loading…</div></div></div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="screen" id="scr-chat">
+      <h2 class="page">Chat</h2><p class="page-sub">Talk to parents inside the system — no personal numbers.</p>
+      <div class="card" style="padding:8px 22px;margin-bottom:16px"><div id="chatList"><div class="empty">Loading…</div></div></div>
+      <div class="card" id="threadCard" style="display:none"><h3 id="threadTitle">Parent</h3>
+        <div class="chat-scroll" id="threadBox"></div>
+        <div class="chat-input"><input id="chatInp" placeholder="Type a message…"><button class="btn-sm" onclick="sendStaffChat()">Send</button></div>
+      </div>
+    </section>
+
+    <!-- PARENTS -->
+    <section class="screen" id="scr-parents">
+      <h2 class="page">Parents App</h2><p class="page-sub">What parents see with their child's Role ID.</p>
+      <div id="parentBody"><div class="card"><div class="empty">Sign in as Parent with a student Role ID to see this view.</div></div></div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="screen" id="scr-pricing">
+      <h2 class="page">Pricing</h2><p class="page-sub">Simple pricing, explained before you decide.</p>
+      <div class="banner" style="margin-bottom:18px"><span><b>Free demo first</b> — see the full system in your school, then decide.</span><button onclick="requestAccess()">Book Demo</button></div>
+      <div class="card" style="text-align:center;padding:38px 26px">
+        <div class="ticon" style="margin:0 auto 16px;width:56px;height:56px"><svg class="ic" viewBox="0 0 24 24" style="width:27px;height:27px"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3 style="font-size:23px">Ask for a quote</h3>
+        <p style="color:var(--muted);max-width:460px;margin:8px auto 24px">Every school is different — students, classes and needs. One honest price for your school, no hidden charges.</p>
+        <button class="btn" style="width:auto;padding:0 34px" onclick="requestAccess()">Book a Free Demo</button>
+      </div>
+      <div class="card"><h3>Common questions</h3>
+        <div class="row"><div class="grow"><b>Do we need a computer?</b><span>No — everything runs on Android phones.</span></div></div>
+        <div class="row"><div class="grow"><b>How do parents log in?</b><span>With their child's Role ID from the ID card.</span></div></div>
+        <div class="row"><div class="grow"><b>Who sets it up?</b><span>We do — school, classes, teachers, students, and staff training in Urdu or English.</span></div></div>
+        <div class="row"><div class="grow"><b>Fee concession for deserving students?</b><span>Yes — full, concession or free, with sponsor records.</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottomnav" id="bottomNav"></nav><div class="toast" id="toast"></div>
+</div>
+
+<script>
+const ICONS={
+ dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ gate:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',
+ students:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8"/>',
+ fees:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>',
+ parents:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ pricing:'<path d="M12 3v18M7 7.5C7 5.6 9.2 4.5 12 4.5s5 1.1 5 3-2 2.6-5 3.2-5 1.4-5 3.3 2.2 3 5 3 5-1.1 5-3"/>'};
+const NAV=[['dashboard','Dashboard'],['gate','Gate Attendance'],['students','Students'],['fees','Fees'],['chat','Chat'],['parents','Parents App'],['pricing','Pricing']];
+const side=document.getElementById('sideNav'),bottom=document.getElementById('bottomNav');
+NAV.forEach(([id,lbl],i)=>{
+  const b=document.createElement('button');b.className='nav-item'+(i===0?' on':'');b.dataset.id=id;
+  b.innerHTML=`<svg class="ic" viewBox="0 0 24 24">${ICONS[id]}</svg>${lbl}`;b.onclick=()=>show(id);side.appendChild(b);
+  if(i<5){const m=document.createElement('button');m.className=i===0?'on':'';m.dataset.id=id;
+  m.innerHTML=`<svg class="ic" viewBox="0 0 24 24">${ICONS[id]}</svg>${lbl.split(' ')[0]}`;m.onclick=()=>show(id);bottom.appendChild(m);}
+});
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+id));
+  document.querySelectorAll('[data-id]').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  window.scrollTo(0,0);
+  if(id==='chat'&&session)loadChat();
+  if(id==='gate'&&session)renderScans();
+}
+const SB='https://pugauvspwwqlxampopgj.supabase.co';
+const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1Z2F1dnNwd3dxbHhhbXBvcGdqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2OTE3NjYsImV4cCI6MjExMTI2Nzc2Nn0.CN1XTww0-nAoXt-Lg9QsTYmyWTpuc2w_vQU98mmjwQ0';
+let role='Management',session=null,profile=null,parentRoleId='',parentData=null;
+let students=[],teachers=[],notices=[],scans=[],messages=[],feeFilter='all',openStudent=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const rs=n=>'Rs '+Number(n||0).toLocaleString('en-PK');
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+function requestAccess(){toast('Request access: please contact the school office to set up your school.')}
+document.querySelectorAll('#roleSeg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#roleSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');role=b.dataset.role;$('loginErr').textContent='';
+  $('staffFields').style.display=role==='Parent'?'none':'block';
+  $('parentFields').style.display=role==='Parent'?'block':'none';
+});
+async function api(path,opts={},auth=true){
+  const h={'apikey':ANON,'Content-Type':'application/json',...(opts.headers||{})};
+  if(auth&&session)h.Authorization='Bearer '+session.access_token;
+  else h.Authorization='Bearer '+ANON;
+  const r=await fetch(SB+path,{...opts,headers:h});
+  const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch(e){}
+  if(!r.ok)throw new Error((data&&(data.message||data.error_description||data.msg))||('HTTP '+r.status));
+  return data;
+}
+const rest=(table,q='')=>api('/rest/v1/'+table+'?select=*'+q);
+async function doLogin(){
+  const err=$('loginErr'),btn=$('loginBtn');err.textContent='';btn.textContent='Signing in…';btn.disabled=true;
+  try{
+    if(role==='Parent'){
+      const rid=$('roleId').value.trim().toUpperCase();
+      if(!rid)throw new Error('Enter the full Role ID from the ID card.');
+      const d=await api('/rest/v1/rpc/student_login',{method:'POST',body:JSON.stringify({p_role_id:rid})},false);
+      if(!d||!d.ok)throw new Error('Role ID not found — check the code and try again.');
+      parentRoleId=rid;parentData=d;session=null;profile=null;
+      enterApp();renderParent();show('parents');return;
+    }
+    const email=$('email').value.trim().toLowerCase(),pw=$('password').value;
+    if(!email||!pw)throw new Error('Enter your email and password.');
+    const s=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pw})},false)
+      .catch(()=>{throw new Error('Wrong email or password.')});
+    session=s;
+    const profs=await rest('profiles','&email=eq.'+encodeURIComponent(email));
+    if(!profs.length){session=null;throw new Error('No school account for this email.')}
+    profile=profs[0];
+    const isPrincipal=await checkPrincipal();
+    if(role==='Management'&&!(profile.role==='admin'||isPrincipal)){session=null;profile=null;throw new Error('This is not a Management account — choose Teacher.')}
+    if(role==='Teacher'&&profile.role!=='teacher'){session=null;profile=null;throw new Error('This is not a Teacher account — choose Management.')}
+    localStorage.setItem('schooldesk_session',JSON.stringify({session,profile,role}));
+    enterApp();await loadAll();
+  }catch(e){err.textContent=/fetch|network|load failed/i.test(e.message||'')?'No connection — check your internet and try again.':(e.message||'No connection — try again.')}
+  finally{btn.textContent='Login';btn.disabled=false}
+}
+async function checkPrincipal(){
+  if(!profile||!profile.teacher_id)return false;
+  try{const t=await rest('teachers','&id=eq.'+encodeURIComponent(profile.teacher_id));return !!(t[0]&&t[0].is_principal)}catch(e){return false}
+}
+function enterApp(){
+  $('login').style.display='none';$('app').style.display='block';
+  $('roleLbl').textContent=role;
+  const name=profile?(profile.display_name||profile.email):(parentData?parentData.name:'Parent');
+  $('userName').textContent=name;$('userAvatar').textContent=(name||'A')[0].toUpperCase();
+  $('greeting').textContent='Assalam-o-Alaikum, '+name;
+  show(role==='Parent'?'parents':'dashboard');
+}
+function logout(){
+  stopCamera();session=null;profile=null;parentRoleId='';parentData=null;
+  localStorage.removeItem('schooldesk_session');
+  $('app').style.display='none';$('login').style.display='flex';
+}
+function effFee(s){const t=s.fee_type||'full';if(t==='free')return 0;if(t==='concession')return Math.max(0,(s.fee_total||0)-(s.fee_concession||0));return s.fee_total||0}
+function balance(s){return Math.max(0,effFee(s)-(s.fee_paid||0))}
+function presentToday(s){return !!(s.attendance&&s.attendance.date===today()&&s.attendance.present)}
+function myStudents(){
+  if(!profile||profile.role==='admin')return students;
+  const me=teachers.find(t=>String(t.id)===String(profile.teacher_id));
+  if(!me||me.is_principal)return students;
+  const g=new Set([...(me.grades||[]),me.class_teacher].filter(Boolean));
+  return students.filter(s=>g.has(s.grade));
+}
+async function loadAll(manual){
+  if(!session)return;
+  try{
+    const start=new Date();start.setHours(0,0,0,0);
+    const [st,te,no,sc]=await Promise.all([
+      rest('students','&order=name.asc'),rest('teachers','&order=name.asc'),
+      rest('notices','&order=date.desc.nullslast&limit=5'),
+      rest('gate_scans','&scanned_at=gte.'+encodeURIComponent(start.toISOString())+'&order=scanned_at.desc').catch(()=>[])
+    ]);
+    students=st;teachers=te;notices=no;scans=sc;
+    renderAll();if(manual)toast('Data refreshed');
+  }catch(e){toast('Could not load data — check connection')}
+}
+function renderAll(){renderDashboard();renderStudents();renderFees();renderScans();fillClasses()}
+function fillClasses(){
+  const sel=$('stuClass'),cur=sel.value;
+  const grades=[...new Set(myStudents().map(s=>s.grade).filter(Boolean))].sort();
+  sel.innerHTML='<option value="">All Classes</option>'+grades.map(g=>`<option>${esc(g)}</option>`).join('');
+  sel.value=grades.includes(cur)?cur:'';
+}
+function renderDashboard(){
+  const mine=myStudents(),pres=mine.filter(presentToday).length;
+  $('statPresent').textContent=pres;$('statStudents').textContent=mine.length;
+  $('statTeachers').textContent=teachers.length;
+  $('statAtt').textContent=mine.length?Math.round(pres/mine.length*100)+'%':'—';
+  const rows=[];
+  scans.slice(0,4).forEach(s=>rows.push(`<div class="row"><div class="grow"><b>${esc(s.student_name)} marked present</b><span>Gate scan · ${esc(s.grade)} · ${new Date(s.scanned_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span></div><span class="pill-s p-green">Present</span></div>`));
+  notices.slice(0,2).forEach(n=>rows.push(`<div class="row"><div class="grow"><b>${esc(n.title)}</b><span>${esc(n.date||'Notice')}</span></div><span class="pill-s p-amber">Notice</span></div>`));
+  $('recentList').innerHTML=rows.length?rows.join(''):'<div class="empty">No activity yet today.</div>';
+}
+function avatar(name){return `<div class="avatar" style="background:#E8EEFE">${esc((name||'?')[0].toUpperCase())}</div>`}
+function renderStudents(){
+  const q=($('stuSearch').value||'').toLowerCase(),cls=$('stuClass').value;
+  const list=myStudents().filter(s=>(!cls||s.grade===cls)&&(!q||(s.name+' '+(s.father_name||'')+' '+(s.admission_no||'')).toLowerCase().includes(q)));
+  $('studentList').innerHTML=list.length?list.map(s=>{
+    const p=presentToday(s),marked=s.attendance&&s.attendance.date===today();
+    const pill=p?'<span class="pill-s p-green">Present</span>':marked?'<span class="pill-s p-red">Absent</span>':'<span class="pill-s p-amber">Not marked</span>';
+    const rel=s.gender==='M'?'S/o':'D/o';
+    return `<div class="row">${avatar(s.name)}<div class="grow"><b>${esc(s.name)}</b><span>${rel} ${esc(s.father_name||'')} · ${esc(s.grade||'')} · Roll ${esc(s.roll??'')} · ${esc(s.admission_no||'')}</span></div>${pill}</div>`;
+  }).join(''):'<div class="empty">No students found.</div>';
+}
+document.querySelectorAll('#feeTabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#feeTabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');feeFilter=b.dataset.f;renderFees();
+});
+function renderFees(){
+  const mine=myStudents();
+  const collected=mine.reduce((a,s)=>a+Math.min(s.fee_paid||0,effFee(s)),0);
+  const pending=mine.reduce((a,s)=>a+balance(s),0);
+  $('feeCollected').textContent=rs(collected);$('feePending').textContent=rs(pending);
+  $('feeDue').textContent=mine.filter(s=>balance(s)>0).length;
+  $('feeConc').textContent=mine.filter(s=>(s.fee_type||'full')!=='full').length;
+  $('feeBar').style.width=(collected+pending)?Math.round(collected/(collected+pending)*100)+'%':'0%';
+  let list=mine.slice();
+  if(feeFilter!=='all')list=list.filter(s=>balance(s)>0);
+  list.sort((a,b)=>balance(b)-balance(a));
+  $('feeList').innerHTML=list.length?list.map(s=>{
+    const bal=balance(s),free=(s.fee_type==='free');
+    const pill=free?'<span class="pill-s p-blue">Fee Maaf</span>':bal<=0?'<span class="pill-s p-green">Paid</span>':'<span class="pill-s p-red">Due</span>';
+    const meta=esc(s.grade||'')+((s.fee_type==='concession')?' · Concession '+rs(s.fee_concession):'')+(s.fee_sponsor?' · Sponsor: '+esc(s.fee_sponsor):'');
+    return `<div class="row"><div class="grow"><b>${esc(s.name)}</b><span>${meta}</span></div><b>${free?'Rs 0':rs(bal)}</b>${pill}</div>`;
+  }).join(''):'<div class="empty">No invoices here.</div>';
+}
+function renderScans(){
+  $('scanList').innerHTML=scans.length?scans.map(s=>`<div class="row">${avatar(s.student_name)}<div class="grow"><b>${esc(s.student_name)}</b><span>${esc(s.grade||'')} · ${esc(s.source||'gate')}</span></div><span class="pill-s p-green">${new Date(s.scanned_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span></div>`).join(''):'<div class="empty">No scans yet today.</div>';
+}
+function gateMsg(t,k){const m=$('gateMsg');m.textContent=t;m.className='gate-msg '+(k||'')}
+async function markPresent(code,source){
+  if(!session){gateMsg('Sign in first.','err');return}
+  const c=String(code||'').trim().toUpperCase();
+  if(!c){gateMsg('Enter the Role ID or Admission No. first.','warn');return}
+  const s=students.find(x=>(x.role_id||'').toUpperCase()===c||(x.admission_no||'').toUpperCase()===c);
+  if(!s){gateMsg('ID not found: '+c+' — check the card and try again.','err');return}
+  if(scans.some(x=>String(x.student_id)===String(s.id))&&presentToday(s)){gateMsg(s.name+' is already marked present today.','warn');return}
+  try{
+    await api('/rest/v1/students?id=eq.'+encodeURIComponent(s.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({attendance:{present:true,date:today()}})});
+    s.attendance={present:true,date:today()};
+    const ins=await api('/rest/v1/gate_scans',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({student_id:String(s.id),student_name:s.name,grade:s.grade||'',role_id:s.role_id||'',source:source||'manual',scanned_by:profile?profile.email:''})});
+    if(ins&&ins[0])scans.unshift(ins[0]);
+    gateMsg('Present: '+s.name+' ('+(s.grade||'')+')','ok');
+    $('scanState').textContent='Present: '+s.name;
+    renderScans();renderDashboard();renderStudents();
+  }catch(e){gateMsg('Could not save — check connection and try again.','err')}
+}
+function manualMark(){const i=$('manualId');markPresent(i.value,'manual').then(()=>i.value='')}
+let camStream=null,camTimer=null;
+async function toggleCamera(){
+  if(camStream){stopCamera();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.BarcodeDetector){
+    gateMsg('Camera QR scan is not supported in this browser — use manual entry below.','warn');return;
+  }
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const v=$('gateVideo');v.srcObject=camStream;v.style.display='block';await v.play();
+    $('camBtn').textContent='Stop Camera';gateMsg('Scanning… point at the QR code.','');
+    const det=new BarcodeDetector({formats:['qr_code']});let last='';
+    camTimer=setInterval(async()=>{
+      try{const codes=await det.detect(v);
+        if(codes.length&&codes[0].rawValue&&codes[0].rawValue!==last){last=codes[0].rawValue;await markPresent(last,'camera');}
+      }catch(e){}
+    },500);
+  }catch(e){gateMsg('Camera permission denied — use manual entry below.','warn');stopCamera()}
+}
+function stopCamera(){
+  if(camTimer)clearInterval(camTimer);camTimer=null;
+  if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;
+  const v=$('gateVideo');if(v){v.style.display='none';v.srcObject=null}
+  const b=$('camBtn');if(b)b.textContent='Start Camera';
+}
+async function loadChat(){
+  if(!session)return;
+  try{messages=await rest('messages','&order=created_at.asc&limit=500')}catch(e){messages=[]}
+  renderChatList();if(openStudent)renderThread();
+}
+function renderChatList(){
+  const mine=myStudents();
+  if(!mine.length){$('chatList').innerHTML='<div class="empty">No students yet.</div>';return}
+  $('chatList').innerHTML=mine.map(s=>{
+    const ms=messages.filter(m=>String(m.student_id)===String(s.id));
+    const last=ms[ms.length-1],unread=ms.filter(m=>m.sender_role==='parent'&&!m.read_at).length;
+    return `<div class="row clickable" onclick="openThread('${esc(s.id)}')">${avatar(s.name)}<div class="grow"><b>Parent of ${esc(s.name)}</b><span>${last?esc(last.body.slice(0,60)):'No messages yet'}</span></div>${unread?`<span class="pill-s p-blue">${unread} new</span>`:''}</div>`;
+  }).join('');
+}
+async function openThread(id){
+  openStudent=students.find(s=>String(s.id)===String(id));
+  $('threadCard').style.display='block';
+  $('threadTitle').textContent='Parent of '+(openStudent?openStudent.name:'');
+  renderThread();
+  try{await api('/rest/v1/messages?student_id=eq.'+encodeURIComponent(id)+'&sender_role=eq.parent&read_at=is.null',
+    {method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({read_at:new Date().toISOString()})});
+    messages.forEach(m=>{if(String(m.student_id)===String(id)&&m.sender_role==='parent')m.read_at=new Date().toISOString()});
+    renderChatList();}catch(e){}
+}
+function renderThread(){
+  if(!openStudent)return;
+  const ms=messages.filter(m=>String(m.student_id)===String(openStudent.id));
+  $('threadBox').innerHTML=ms.length?ms.map(m=>`<div class="chat-b ${m.sender_role==='parent'?'chat-them':'chat-me'}">${esc(m.body)}</div>`).join(''):'<div class="empty">No messages yet. Write the first message to the parent.</div>';
+  $('threadBox').scrollTop=$('threadBox').scrollHeight;
+}
+async function sendStaffChat(){
+  const inp=$('chatInp'),body=inp.value.trim();
+  if(!body||!openStudent)return;
+  try{
+    const ins=await api('/rest/v1/messages',{method:'POST',headers:{Prefer:'return=representation'},
+      body:JSON.stringify({student_id:String(openStudent.id),sender_role:'staff',sender_name:(profile&&(profile.display_name||profile.email))||'School',body})});
+    if(ins&&ins[0])messages.push(ins[0]);
+    inp.value='';renderThread();renderChatList();
+  }catch(e){toast('Message could not be sent')}
+}
+function renderParent(){
+  const d=parentData;if(!d)return;
+  const free=d.fee_type==='free';
+  const fee=free?'Fee Maaf':(d.fee_balance>0?rs(d.fee_balance)+' due':'Paid');
+  const acts=(d.activities||[]).map(a=>`<div class="row"><div class="grow"><b>${esc(a.title||'Class activity')}</b><span>${esc(a.body||a.date||'')}</span></div><span class="pill-s p-blue">Diary</span></div>`).join('');
+  const nts=(d.notices||[]).map(n=>`<div class="row"><div class="grow"><b>${esc(n.title)}</b><span>${esc(n.date||'')}</span></div><span class="pill-s p-amber">Notice</span></div>`).join('');
+  const res=(d.assessments||[]).map(a=>`<div class="row"><div class="grow"><b>${esc(a.title)}</b><span>${esc(a.subject||a.type||'')}</span></div><span class="pill-s p-green">${esc(a.score??'—')} / ${esc(a.max_score??'')}</span></div>`).join('');
+  $('parentBody').innerHTML=`
+   <div class="hero-card"><h3>${esc(d.name)}</h3><p>${esc(d.grade||'')} · Admission ${esc(d.admission_no||'')} · ${esc(d.attendance||'Not marked')} today</p>
+   <div class="hero-btns"><button class="hb-white" onclick="document.getElementById('parentChatCard').scrollIntoView()">Message School</button></div></div>
+   <div class="stats">
+     <div class="stat blue"><div class="num">${esc(d.attendance||'—')}</div><div class="lbl">Attendance Today</div></div>
+     <div class="stat"><div class="num">${esc(fee)}</div><div class="lbl">Fee${d.fee_sponsor?' · Sponsor: '+esc(d.fee_sponsor):''}</div></div>
+     <div class="stat"><div class="num">${(d.notices||[]).length}</div><div class="lbl">Notices</div></div>
+   </div>
+   <div class="card"><h3>Class activities / homework</h3>${acts||'<div class="empty">No class activities yet.</div>'}</div>
+   <div class="card"><h3>Published results</h3>${res||'<div class="empty">No published results yet.</div>'}</div>
+   <div class="card"><h3>Notices</h3>${nts||'<div class="empty">No notices.</div>'}</div>
+   <div class="card" id="parentChatCard"><h3>Message School</h3>
+     <div class="chat-scroll" id="parentThread"><div class="empty">Loading messages…</div></div>
+     <div class="chat-input"><input id="parentChatInp" placeholder="Type a message…"><button class="btn-sm" onclick="sendParentChat()">Send</button></div>
+     <p style="color:var(--muted);font-size:12.5px;margin-top:8px">Replies come during school hours (3pm–6pm).</p></div>`;
+  loadParentChat();
+}
+async function loadParentChat(){
+  const box=$('parentThread');if(!box||!parentRoleId)return;
+  try{
+    const d=await api('/rest/v1/rpc/parent_chat_get',{method:'POST',body:JSON.stringify({p_role_id:parentRoleId})},false);
+    const ms=(d&&d.messages)||[];
+    box.innerHTML=ms.length?ms.map(m=>`<div class="chat-b ${m.sender_role==='parent'?'chat-me':'chat-them'}">${esc(m.body)}</div>`).join(''):'<div class="empty">No messages yet. Write to the school below.</div>';
+    box.scrollTop=box.scrollHeight;
+  }catch(e){box.innerHTML='<div class="empty">Could not load messages.</div>'}
+}
+async function sendParentChat(){
+  const inp=$('parentChatInp'),body=inp.value.trim();if(!body)return;
+  try{
+    const d=await api('/rest/v1/rpc/parent_chat_send',{method:'POST',body:JSON.stringify({p_role_id:parentRoleId,p_body:body})},false);
+    if(d&&d.ok===false)throw new Error('no');
+    inp.value='';loadParentChat();
+  }catch(e){toast('Message could not be sent')}
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(document.activeElement.id==='password'||document.activeElement.id==='email'||document.activeElement.id==='roleId')doLogin();
+  if(document.activeElement.id==='manualId')manualMark();
+  if(document.activeElement.id==='chatInp')sendStaffChat();
+  if(document.activeElement.id==='parentChatInp')sendParentChat();
+});
+$('todayLine').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · School is in session';
+(function restore(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('schooldesk_session')||'null');
+    if(saved&&saved.session&&saved.session.expires_at*1000>Date.now()){
+      session=saved.session;profile=saved.profile;role=saved.role||'Management';
+      enterApp();loadAll();
+    }
+  }catch(e){}
+})();
+
+</script>
+</body></html>
