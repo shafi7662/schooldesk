@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchoolDesk Advance — Smart School Management</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#eef2f7;--card:#fff;--ink:#0f1c2e;--mut:#64748b;--line:#e2e8f0;--teal:#0d9488;--blue:#2563eb;--vio:#7c3aed;--amber:#f59e0b;--rose:#e11d48;--green:#16a34a}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+body.dark{--bg:#0b1220;--card:#131c2e;--ink:#e8eef7;--mut:#94a3b8;--line:#22304a}
+.app{display:flex;min-height:100vh}
+/* Sidebar */
+.side{width:248px;flex:0 0 248px;background:linear-gradient(180deg,#071a2e,#0a2e3f 55%,#07332e);color:#dbeafe;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:11px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid #ffffff22}
+.logo .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#14b8a6,#2563eb);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 20px #0008}
+.logo b{font-size:19px;color:#fff;letter-spacing:.2px}.logo small{display:block;color:#7dd3fc;font-size:11px;font-weight:600;letter-spacing:1.4px}
+.school{margin:16px 4px;background:#ffffff14;border:1px solid #ffffff22;border-radius:14px;padding:12px}
+.school b{color:#fff;font-size:14px}.school small{color:#a5c4de;font-size:12px;display:block;margin-top:2px}
+.nav{margin-top:8px}.nav h5{font-size:10.5px;letter-spacing:1.6px;color:#6ea8c9;margin:16px 10px 7px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:#c7dcee;font:600 14px inherit;padding:10px 11px;border-radius:11px;cursor:pointer}
+.nav button:hover{background:#ffffff14;color:#fff}
+.nav button.on{background:linear-gradient(90deg,#0d9488,#2563eb);color:#fff;box-shadow:0 8px 18px #0006}
+.nav .ic{width:22px;text-align:center;font-size:16px}
+.nav .pill{margin-left:auto;background:#f59e0b;color:#111;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}
+.side .foot{margin-top:22px;background:linear-gradient(135deg,#7c3aed,#2563eb);border-radius:16px;padding:15px;color:#fff}
+.side .foot b{font-size:14px}.side .foot p{font-size:12px;opacity:.9;margin:5px 0 10px;line-height:1.45}
+.side .foot button{background:#fff;color:#1d4ed8;border:0;font:800 12.5px inherit;padding:8px 13px;border-radius:9px;cursor:pointer}
+/* Main */
+.main{flex:1;min-width:0;padding:22px 26px 90px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:26px;letter-spacing:-.4px}.top .sub{color:var(--mut);font-size:13.5px;margin-top:2px}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;min-width:240px}
+.search input{border:0;outline:0;background:none;color:var(--ink);font:500 14px inherit;width:100%}
+.iconbtn{width:41px;height:41px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:17px;position:relative}
+.iconbtn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;background:var(--rose);border-radius:50%}
+.avatar{width:41px;height:41px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#e11d48);color:#fff;display:grid;place-items:center;font-weight:800}
+.roles{display:flex;gap:8px;margin:18px 0 4px;flex-wrap:wrap}
+.roles button{border:1px solid var(--line);background:var(--card);color:var(--mut);font:700 13px inherit;padding:8px 15px;border-radius:99px;cursor:pointer}
+.roles button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+body.dark .roles button.on{background:#14b8a6;color:#04211d}
+.page{display:none}.page.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+.kpi .lab{color:var(--mut);font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.kpi .num{font-size:31px;font-weight:850;letter-spacing:-.6px;margin:7px 0 3px}
+.kpi .delta{font-size:12.5px;font-weight:700}.up{color:var(--green)}.down{color:var(--rose)}
+.kpi .bigic{position:absolute;right:14px;top:16px;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;margin-bottom:16px}
+.card h3{font-size:16.5px}.card .hint{color:var(--mut);font-size:12.5px;margin-top:2px}
+.card .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.btn{background:linear-gradient(90deg,#0d9488,#2563eb);color:#fff;border:0;font:750 13.5px inherit;padding:10px 16px;border-radius:11px;cursor:pointer;box-shadow:0 7px 16px #2563eb33}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:7px 12px;font-size:12.5px}
+.bars{display:flex;align-items:flex-end;gap:9px;height:150px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#2dd4bf,#2563eb)}
+.bar span{font-size:11px;color:var(--mut);font-weight:700}
+.donut{width:148px;height:148px;border-radius:50%;margin:8px auto;background:conic-gradient(#14b8a6 0 94%,#f59e0b 94% 97%,#e11d48 97% 100%);display:grid;place-items:center}
+.donut i{width:102px;height:102px;background:var(--card);border-radius:50%;display:grid;place-items:center;text-align:center;font-style:normal}
+.donut b{font-size:26px;display:block}.donut small{color:var(--mut);font-size:11px;font-weight:700}
+.legend{display:flex;justify-content:center;gap:16px;font-size:12.5px;font-weight:650;color:var(--mut);flex-wrap:wrap}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;padding:9px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.who{display:flex;gap:10px;align-items:center}.who .av{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:0 0 36px}
+.who b{display:block;font-size:13.5px}.who small{color:var(--mut)}
+.tag{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.t-green{background:#dcfce7;color:#166534}.t-amber{background:#fef3c7;color:#92400e}.t-rose{background:#ffe4e6;color:#9f1239}.t-blue{background:#dbeafe;color:#1e40af}.t-vio{background:#ede9fe;color:#5b21b6}
+body.dark .tag{filter:brightness(.85)}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#2563eb)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row .grow{flex:1;min-width:0}.row b{font-size:14px}.row small{color:var(--mut);display:block;font-size:12.5px;margin-top:1px}
+.ai{background:linear-gradient(135deg,#1e1b4b,#0f3d5c);color:#e0e7ff;border:0}
+.ai h3{color:#fff}.ai .hint{color:#a5b4fc}
+.ai .row{border-color:#ffffff22}.ai .row small{color:#c7d2fe}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--mut);font:700 13px inherit;padding:8px 14px;border-radius:99px;cursor:pointer}
+.chips button.on{background:#0d9488;color:#fff;border-color:#0d9488}
+.tt{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tt .cell{border-radius:13px;padding:12px;font-size:12.5px;line-height:1.45}
+.tt .cell b{display:block;font-size:13px}.tt .day{font-weight:800;text-align:center;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.6px;padding:4px}
+.c1{background:#ccfbf1;color:#115e59}.c2{background:#dbeafe;color:#1e40af}.c3{background:#fef3c7;color:#92400e}.c4{background:#ede9fe;color:#5b21b6}.c5{background:#ffe4e6;color:#9f1239}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pipe .col{background:color-mix(in srgb,var(--card) 60%,var(--bg));border:1px dashed var(--line);border-radius:16px;padding:13px}
+.pipe h4{font-size:13px;margin-bottom:11px;display:flex;justify-content:space-between}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}
+.lead b{font-size:13.5px}.lead small{color:var(--mut);display:block;margin-top:2px;font-size:12px}
+.phone{width:300px;margin:0 auto;background:#0b1220;border-radius:38px;padding:12px;box-shadow:0 24px 50px #0005}
+.phone .scr{background:#f6f8fb;border-radius:29px;overflow:hidden;color:#0f1c2e;min-height:560px}
+.phone .ph{background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff;padding:22px 18px 18px}
+.phone .ph small{opacity:.85}.phone .ph h3{font-size:19px;margin-top:3px}
+.phone .body{padding:15px}.phone .pcard{background:#fff;border-radius:16px;padding:14px;margin-bottom:11px;box-shadow:0 3px 12px #0f1c2e12}
+.phone .pcard b{font-size:14px}.phone .pcard small{color:#64748b;display:block;margin-top:2px;font-size:12px}
+.qr{width:118px;height:118px;margin:10px auto;background:
+ repeating-conic-gradient(#0f1c2e 0 25%,#fff 0 50%) 0 0/18px 18px;border:9px solid #fff;outline:2px solid #e2e8f0;border-radius:8px}
+.modal{position:fixed;inset:0;background:#071a2ecc;display:none;place-items:center;z-index:50;padding:18px}
+.modal.on{display:grid}
+.modal .box{background:var(--card);color:var(--ink);border-radius:20px;max-width:520px;width:100%;padding:24px;max-height:90vh;overflow:auto}
+.modal h3{font-size:19px;margin-bottom:4px}.modal .hint{color:var(--mut);font-size:13px;margin-bottom:16px}
+.field{margin-bottom:13px}.field label{font-size:12.5px;font-weight:750;color:var(--mut);display:block;margin-bottom:6px}
+.field input,.field select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:11px 12px;font:500 14px inherit}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#0f1c2e;color:#fff;padding:13px 20px;border-radius:13px;font-weight:700;font-size:14px;z-index:60;transition:.3s;box-shadow:0 16px 36px #0006}
+.toast.on{transform:translate(-50%,0)}
+.bottomnav{display:none}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.grid3,.pipe{grid-template-columns:1fr}.tt{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+ .side{display:none}.main{padding:16px 14px 96px}.top h1{font-size:21px}.search{min-width:0;flex:1;order:3}
+ .kpis{grid-template-columns:repeat(2,1fr);gap:11px}.kpi .num{font-size:23px}.kpi{padding:14px}
+ .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:10px;background:#071a2ef2;backdrop-filter:blur(8px);border-radius:19px;padding:9px 6px;z-index:40;box-shadow:0 16px 36px #0007}
+ .bottomnav button{flex:1;background:none;border:0;color:#9fc3dd;font:700 10.5px inherit;cursor:pointer;padding:5px 0}
+ .bottomnav button span{display:block;font-size:19px;margin-bottom:2px}
+ .bottomnav button.on{color:#2dd4bf}
+ table .hideM{display:none}
+}
+</style></head><body>
+<div class="app">
+<aside class="side">
+ <div class="logo"><div class="mark">🎓</div><div><b>SchoolDesk</b><small>ADVANCE</small></div></div>
+ <div class="school"><b>Green Valley School</b><small>Main Campus · Session 2026–27</small></div>
+ <nav class="nav" id="nav"></nav>
+ <div class="foot"><b>✨ AI Insights</b><p>Fee risk, weak attendance and result trends — spotted before they become problems.</p><button onclick="go('ai')">View insights</button></div>
+</aside>
+<main class="main">
+ <div class="top">
+  <div><h1 id="pageTitle">Good morning, Principal</h1><div class="sub" id="pageSub">Friday, 25 December 2026 · Here is your school at a glance</div></div>
+  <label class="search">🔍<input id="globalSearch" placeholder="Search student, teacher, class…"></label>
+  <button class="iconbtn" onclick="toast('3 new notices for parents')" title="Notifications">🔔<span class="dot"></span></button>
+  <button class="iconbtn" onclick="document.body.classList.toggle('dark')" title="Dark mode">🌙</button>
+  <div class="avatar">P</div>
+ </div>
+ <div class="roles" id="roles"></div>
+ <div id="pages"></div>
+</main>
+</div>
+<nav class="bottomnav" id="bottomnav"></nav>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const NAV=[["MAIN",[["dash","▦","Dashboard"],["students","👥","Students"],["attendance","✅","Attendance"],["fees","💳","Fees & Challans","18"]]],
+["ACADEMICS",[["exams","🏆","Exams & Results"],["timetable","🗓️","Timetable"],["teachers","🧑‍🏫","Teachers & Payroll"]]],
+["GROWTH",[["admissions","🚀","Admissions"],["parents","📱","Parent App"],["ai","✨","AI Insights"]]],
+["OPERATIONS",[["ops","🚌","Transport & Library"],["notices","📣","Notices & WhatsApp"]]]];
+const TITLES={dash:["Good morning, Principal","Here is your school at a glance"],students:["Students","Every child, one complete profile"],attendance:["Attendance & Gate","QR gate entry, live present count"],fees:["Fees & Challans","Collection, defaulters and reminders"],exams:["Exams & Results","Marks, grades and report cards"],timetable:["Timetable","Conflict-free class schedule"],teachers:["Teachers & Payroll","Staff, workload and salaries"],admissions:["Admissions","From inquiry to enrolled — no register"],parents:["Parent App","What parents see on their phone"],ai:["AI Insights","Risks spotted early, actions suggested"],ops:["Transport & Library","Buses, routes and book issues"],notices:["Notices & WhatsApp","Reach every parent in one tap"]};
+let role="Principal";
+const ROLES=["Principal","Teacher","Parent","Accountant"];
+function av(name,c){return `<span class="av" style="background:${c}">${name.split(" ").map(w=>w[0]).slice(0,2).join("")}</span>`}
+const STUDENTS=[
+["Ayesha Khan","Class 8-A · Roll 04","#0d9488","96%","Paid","t-green","A"],
+["Fatima Noor","Class 8-A · Roll 09","#7c3aed","98%","Paid","t-green","A+"],
+["Zainab Tariq","Class 7-B · Roll 12","#2563eb","91%","Due Rs 4,500","t-amber","B+"],
+["Maryam Aslam","Class 9-A · Roll 02","#e11d48","94%","Paid","t-green","A"],
+["Hira Shahid","Class 6-C · Roll 18","#f59e0b","88%","Overdue","t-rose","B"],
+["Iqra Bibi","Class 10-A · Roll 01","#0891b2","99%","Paid","t-green","A+"],
+["Noor Fatima","Class 5-B · Roll 07","#16a34a","93%","Paid","t-green","A"],
+["Amna Riaz","Class 8-B · Roll 15","#db2777","90%","Due Rs 4,500","t-amber","B+"]];
+function studentRows(list){return list.map(s=>`<tr><td><div class="who">${av(s[0],s[2])}<div><b>${s[0]}</b><small>${s[1]}</small></div></div></td><td class="hideM">${s[3]}</td><td><span class="tag ${s[5]}">${s[4]}</span></td><td class="hideM"><span class="tag t-blue">${s[6]}</span></td><td><button class="btn ghost sm" onclick="profile('${s[0]}','${s[1]}','${s[3]}','${s[4]}','${s[6]}')">Profile</button></td></tr>`).join("")}
+function kpi(lab,num,delta,cls,ic,c){return `<div class="kpi" style="--c:${c}"><div class="bigic">${ic}</div><div class="lab">${lab}</div><div class="num">${num}</div><div class="delta ${cls}">${delta}</div></div>`}
+const PAGES={
+dash:()=>`
+<div class="kpis">
+${kpi("Total Students","1,248","▲ 6.2% this session","up","👥","#2563eb")}
+${kpi("Present Today","94.3%","▲ 1.8% vs yesterday","up","✅","#0d9488")}
+${kpi("Fee Collected · Dec","Rs 18.4L","82% of monthly target","up","💳","#7c3aed")}
+${kpi("Fee Defaulters","18","▼ 7 after WhatsApp reminder","down","⚠️","#e11d48")}
+</div>
+<div class="grid"><div>
+ <div class="card"><div class="head"><div><h3>Fee collection — last 7 months</h3><div class="hint">Challan, cash, JazzCash &amp; Easypaisa combined</div></div><button class="btn sm" onclick="go('fees')">Open fees</button></div>
+ <div class="bars">${[["Jun",52],["Jul",58],["Aug",49],["Sep",71],["Oct",78],["Nov",86],["Dec",94]].map(b=>`<div class="bar"><i style="height:${b[1]}%"></i><span>${b[0]}</span></div>`).join("")}</div></div>
+ <div class="card"><div class="head"><div><h3>Today's highlights</h3><div class="hint">Live from gate, classes and office</div></div></div>
+ ${[["🟢","Gate entry complete","1,177 students scanned in by 8:05 AM"],["🏆","Class 10-A top result","Iqra Bibi scored 96.4% in December test"],["🚌","Route 4 running late","Bus is 12 minutes behind — parents notified"],["📣","Winter vacation notice","Sent to 1,248 parents on WhatsApp"]].map(r=>`<div class="row"><span style="font-size:19px">${r[0]}</span><div class="grow"><b>${r[1]}</b><small>${r[2]}</small></div></div>`).join("")}
+ </div></div>
+ <div>
+ <div class="card"><div class="head"><div><h3>Attendance today</h3><div class="hint">All classes · live</div></div></div>
+ <div class="donut"><i><span><b>94.3%</b><small>PRESENT</small></span></i></div>
+ <div class="legend"><span><i style="background:#14b8a6"></i>Present 1,177</span><span><i style="background:#f59e0b"></i>Late 41</span><span><i style="background:#e11d48"></i>Absent 30</span></div></div>
+ <div class="card ai"><div class="head"><div><h3>✨ AI spotted this</h3><div class="hint">Act today, save the month</div></div></div>
+ ${[["Fee risk: 6 families","Usually pay late after the 20th — send a friendly reminder now"],["Attendance dip: Class 6-C","Down 9% this week, mostly Mondays"],["Result trend: Maths 8-B","Average up 11% after the new teacher joined"]].map(r=>`<div class="row"><div class="grow"><b>${r[0]}</b><small>${r[1]}</small></div><button class="btn sm" onclick="toast('Action added to your list ✓')">Act</button></div>`).join("")}
+ </div>
+ <div class="card"><div class="head"><div><h3>Upcoming</h3><div class="hint">Next 7 days</div></div></div>
+ ${[["28 Dec","Classes resume after winter break"],["30 Dec","Fee challan due date — December"],["02 Jan","Parent–teacher meeting, Classes 6–8"],["04 Jan","Monthly test series begins"]].map(r=>`<div class="row"><span class="tag t-blue">${r[0]}</span><div class="grow"><b>${r[1]}</b></div></div>`).join("")}
+ </div></div></div>`,
+students:()=>`
+<div class="chips">${["All Classes","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10"].map((c,i)=>`<button class="${i==0?'on':''}" onclick="chip(this)">${c}</button>`).join("")}<button class="btn sm" style="margin-left:auto" onclick="addStudent()">+ New Admission</button></div>
+<div class="card"><div class="head"><div><h3>Student directory</h3><div class="hint">1,248 students · tap Profile for guardian, fee, attendance &amp; result history</div></div><button class="btn ghost sm" onclick="toast('ID cards sent to print queue 🪪')">Print ID Cards</button></div>
+<table><tr><th>Student</th><th class="hideM">Attendance</th><th>Fee Status</th><th class="hideM">Grade</th><th></th></tr><tbody id="stuBody">${studentRows(STUDENTS)}</tbody></table></div>
+<div class="grid3">
+${[["🪪","Digital ID Cards","QR card for gate entry, library and fee desk — print or send to parent phone."],["👨‍👩‍👧","Guardian & Siblings","One family view: all children, one fee total, one WhatsApp number."],["📁","Documents Vault","B-Form, previous result and photos stored safely with each profile."]].map(c=>`<div class="card"><div style="font-size:26px">${c[0]}</div><h3 style="margin:9px 0 5px">${c[1]}</h3><p class="hint" style="line-height:1.55">${c[2]}</p></div>`).join("")}
+</div>`,
+attendance:()=>`
+<div class="kpis">
+${kpi("Present","1,177","94.3% of 1,248","up","✅","#0d9488")}
+${kpi("Absent","30","Parents auto-notified","down","❌","#e11d48")}
+${kpi("Late","41","Gate closes 8:15 AM","down","⏰","#f59e0b")}
+${kpi("On Leave","12","Approved by class teachers","up","📝","#2563eb")}
+</div>
+<div class="grid"><div class="card"><div class="head"><div><h3>Class-wise attendance</h3><div class="hint">Tap a class to mark or correct today's register</div></div><button class="btn sm" onclick="toast('Register locked for today ✓')">Lock Register</button></div>
+${[["Class 10-A",98],["Class 9-A",96],["Class 8-A",95],["Class 8-B",93],["Class 7-B",92],["Class 6-C",84],["Class 5-B",94]].map(c=>`<div class="row"><div class="grow"><b>${c[0]}</b><div class="prog" style="margin-top:7px"><i style="width:${c[1]}%"></i></div></div><b>${c[1]}%</b></div>`).join("")}
+</div>
+<div><div class="card" style="text-align:center"><h3>Gate QR Scanner</h3><div class="hint">Student shows ID card · entry marked · parent gets WhatsApp</div><div class="qr"></div><button class="btn" onclick="toast('✅ Ayesha Khan marked present · parent notified')">Simulate Scan</button></div>
+<div class="card"><div class="head"><div><h3>Absent today</h3><div class="hint">Auto WhatsApp already sent</div></div></div>
+${[["Hira Shahid","Class 6-C · 3rd absence this month"],["Zainab Tariq","Class 7-B · leave application received"],["Amna Riaz","Class 8-B · no reply yet"]].map(r=>`<div class="row"><div class="grow"><b>${r[0]}</b><small>${r[1]}</small></div><button class="btn ghost sm" onclick="toast('WhatsApp reminder sent ✓')">Remind</button></div>`).join("")}
+</div></div></div>`,
+fees:()=>`
+<div class="kpis">
+${kpi("Collected · December","Rs 18.4L","82% of Rs 22.4L target","up","💳","#7c3aed")}
+${kpi("Outstanding","Rs 4.0L","18 families pending","down","🧾","#e11d48")}
+${kpi("Paid Online","63%","JazzCash · Easypaisa · Bank","up","📱","#0d9488")}
+${kpi("Concessions","Rs 96k","Sibling & merit discounts","up","🎓","#2563eb")}
+</div>
+<div class="grid"><div class="card"><div class="head"><div><h3>Defaulters — December</h3><div class="hint">One tap WhatsApp reminder with challan attached</div></div><button class="btn sm" onclick="toast('Reminders sent to 18 parents ✓')">Remind All</button></div>
+<table><tr><th>Student</th><th>Amount</th><th>Due</th><th></th></tr>
+${[["Hira Shahid","Class 6-C","Rs 4,500","5 days late","t-rose"],["Zainab Tariq","Class 7-B","Rs 4,500","Due 30 Dec","t-amber"],["Amna Riaz","Class 8-B","Rs 4,500","Due 30 Dec","t-amber"],["Laiba Asif","Class 9-B","Rs 5,200","2 days late","t-rose"]].map(r=>`<tr><td><b>${r[0]}</b><br><small style="color:var(--mut)">${r[1]}</small></td><td><b>${r[2]}</b></td><td><span class="tag ${r[4]}">${r[3]}</span></td><td><button class="btn ghost sm" onclick="toast('Challan sent on WhatsApp ✓')">Send Challan</button></td></tr>`).join("")}
+</table></div>
+<div><div class="card"><div class="head"><div><h3>Collection by class</h3><div class="hint">December challans</div></div></div>
+${[["Class 10",97],["Class 9",91],["Class 8",86],["Class 7",79],["Class 6",72],["Class 5",88]].map(c=>`<div class="row"><div class="grow"><b>${c[0]}</b><div class="prog" style="margin-top:7px"><i style="width:${c[1]}%"></i></div></div><b>${c[1]}%</b></div>`).join("")}
+</div>
+<div class="card"><h3>Fee desk</h3><p class="hint" style="line-height:1.6;margin:6px 0 13px">Generate challans for the whole school in one tap. Parents pay by JazzCash, Easypaisa, bank or cash — receipt prints automatically.</p>
+<button class="btn" onclick="toast('January challans generated for 1,248 students ✓')">Generate January Challans</button></div>
+</div></div>`,
+exams:()=>`
+<div class="grid"><div class="card"><div class="head"><div><h3>December test — Class 8-A</h3><div class="hint">Positions auto-calculated · report cards ready to print</div></div><button class="btn sm" onclick="toast('Report cards sent to parents ✓')">Send Report Cards</button></div>
+<table><tr><th>Pos</th><th>Student</th><th class="hideM">Maths</th><th class="hideM">English</th><th class="hideM">Science</th><th>Total</th><th>Grade</th></tr>
+${[["1","Fatima Noor",94,92,96,"94.0%","A+"],["2","Ayesha Khan",91,90,93,"91.3%","A"],["3","Maryam Aslam",88,91,89,"89.3%","A"],["4","Amna Riaz",82,85,80,"82.3%","B+"],["5","Zainab Tariq",79,84,81,"81.3%","B+"]].map(r=>`<tr><td><b>${r[0]}</b></td><td><b>${r[1]}</b></td><td class="hideM">${r[2]}</td><td class="hideM">${r[3]}</td><td class="hideM">${r[4]}</td><td><b>${r[5]}</b></td><td><span class="tag t-green">${r[6]}</span></td></tr>`).join("")}
+</table></div>
+<div><div class="card"><div class="head"><div><h3>Subject averages</h3><div class="hint">Whole school · December</div></div></div>
+${[["Urdu",86],["English",82],["Maths",78],["Science",80],["Islamiat",90],["Computer",88]].map(c=>`<div class="row"><div class="grow"><b>${c[0]}</b><div class="prog" style="margin-top:7px"><i style="width:${c[1]}%"></i></div></div><b>${c[1]}%</b></div>`).join("")}
+</div>
+<div class="card ai"><h3>✨ Result insight</h3><p class="hint" style="line-height:1.65;margin-top:7px">Maths is the weakest subject in Classes 6–7. A 2-week revision plan before the January test could lift the average by an estimated 6–8%.</p></div>
+</div></div>`,
+timetable:()=>`
+<div class="card"><div class="head"><div><h3>Class 8-A — Weekly timetable</h3><div class="hint">Teacher clashes are checked automatically before saving</div></div><button class="btn sm" onclick="toast('Timetable published to teacher & parent apps ✓')">Publish</button></div>
+<div class="tt">${["Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="day">${d}</div>`).join("")}
+${[["Maths","Miss Sana","c1"],["English","Miss Rabia","c2"],["Science","Miss Hina","c3"],["Urdu","Miss Farah","c4"],["Maths","Miss Sana","c1"],["Computer","Miss Areeba","c5"],
+["English","Miss Rabia","c2"],["Maths","Miss Sana","c1"],["Islamiat","Miss Noor","c4"],["Science","Miss Hina","c3"],["Urdu","Miss Farah","c4"],["Sports","Miss Zainab","c3"],
+["Science","Miss Hina","c3"],["Urdu","Miss Farah","c4"],["Maths","Miss Sana","c1"],["English","Miss Rabia","c2"],["Art","Miss Mahnoor","c5"],["Test","Class Teacher","c2"]].map(c=>`<div class="cell ${c[2]}"><b>${c[0]}</b>${c[1]}</div>`).join("")}
+</div></div>
+<div class="grid3">${[["⚡","Auto substitute","Teacher absent? SchoolDesk suggests a free teacher for every period."],["🔔","Period bell","Bell rings automatically — no peon with a hand bell needed."],["📱","In every pocket","Teachers and parents see today's periods on their phone."]].map(c=>`<div class="card"><div style="font-size:26px">${c[0]}</div><h3 style="margin:9px 0 5px">${c[1]}</h3><p class="hint" style="line-height:1.55">${c[2]}</p></div>`).join("")}</div>`,
+teachers:()=>`
+<div class="kpis">
+${kpi("Teachers","46","8 departments","up","🧑‍🏫","#2563eb")}
+${kpi("Present Today","44","2 on approved leave","up","✅","#0d9488")}
+${kpi("Payroll · December","Rs 21.6L","Ready for approval","up","💼","#7c3aed")}
+${kpi("Avg. Workload","26 periods","per week","up","🗓️","#f59e0b")}
+</div>
+<div class="card"><div class="head"><div><h3>Teaching staff</h3><div class="hint">Attendance, periods and salary in one place</div></div><button class="btn sm" onclick="toast('December payroll approved ✓')">Approve Payroll</button></div>
+<table><tr><th>Teacher</th><th class="hideM">Subject</th><th class="hideM">Periods / Week</th><th>Today</th><th>Salary</th></tr>
+${[["Miss Sana Iqbal","Mathematics","28","Present","t-green","Rs 68,000"],["Miss Rabia Aslam","English","26","Present","t-green","Rs 64,000"],["Miss Hina Tariq","Science","27","Present","t-green","Rs 66,000"],["Miss Farah Naz","Urdu","24","On Leave","t-amber","Rs 58,000"],["Miss Areeba Khan","Computer","22","Present","t-green","Rs 62,000"]].map(r=>`<tr><td><div class="who">${av(r[0],"#2563eb")}<b>${r[0]}</b></div></td><td class="hideM">${r[1]}</td><td class="hideM">${r[2]}</td><td><span class="tag ${r[4]}">${r[3]}</span></td><td><b>${r[5]}</b></td></tr>`).join("")}
+</table></div>`,
+admissions:()=>`
+<div class="kpis">
+${kpi("New Inquiries","132","This month","up","🚀","#7c3aed")}
+${kpi("Tests Scheduled","48","Next: 29 December","up","📝","#2563eb")}
+${kpi("Admitted","37","Session 2026–27","up","🎓","#0d9488")}
+${kpi("Seats Left","64","Mostly Classes 1–3","down","💺","#f59e0b")}
+</div>
+<div class="pipe">
+${[["New Inquiry","#2563eb",[["Aliyan Raza","Class 1 · WhatsApp inquiry"],["Eman Fatima","Class 6 · Walk-in"],["Hoorain Shah","Play Group · Website form"]]],
+["Test Scheduled","#f59e0b",[["Mahnoor Asif","Class 9 · 29 Dec, 10 AM"],["Zoya Khan","Class 4 · 29 Dec, 11 AM"]]],
+["Offer Sent","#7c3aed",[["Areej Noor","Class 7 · Fee plan shared"],["Minahil Tariq","Class 2 · Sibling discount"]]],
+["Enrolled ✓","#0d9488",[["Fatima Zahra","Class 8-A · Roll 31"],["Noor Jahan","Class 5-B · Roll 28"]]]].map(col=>`<div class="col"><h4>${col[0]}<span class="tag" style="background:${col[1]}22;color:${col[1]}">${col[2].length}</span></h4>${col[2].map(l=>`<div class="lead"><b>${l[0]}</b><small>${l[1]}</small><button class="btn ghost sm" style="margin-top:9px" onclick="toast('Moved to next stage ✓')">Move →</button></div>`).join("")}</div>`).join("")}
+</div>`,
+parents:()=>`
+<div class="grid"><div>
+<div class="card"><h3>Parents stop visiting the office</h3><p class="hint" style="line-height:1.7;margin-top:8px">Attendance, fee challan, result, homework and notices — everything reaches the parent's phone. Gate entry and absence alerts arrive on WhatsApp the same minute. No app download needed for alerts; the parent portal opens from a link.</p></div>
+<div class="grid3" style="grid-template-columns:1fr 1fr">
+${[["✅","Live attendance","Present, late or absent — instantly"],["💳","Fee & challan","Pay by JazzCash / Easypaisa"],["🏆","Results","Report card on the phone"],["📚","Homework diary","Daily work from the teacher"]].map(c=>`<div class="card"><div style="font-size:24px">${c[0]}</div><h3 style="margin:8px 0 4px;font-size:15px">${c[1]}</h3><p class="hint">${c[2]}</p></div>`).join("")}
+</div></div>
+<div class="phone"><div class="scr">
+<div class="ph"><small>Assalam-o-Alaikum</small><h3>Mrs. Khan 👋</h3><small>Ayesha Khan · Class 8-A</small></div>
+<div class="body">
+<div class="pcard"><b>✅ Present today</b><small>Gate entry 7:48 AM · Attendance this month 96%</small></div>
+<div class="pcard"><b>💳 December fee — Paid</b><small>Rs 4,500 · JazzCash · Receipt #8841</small></div>
+<div class="pcard"><b>🏆 December test: 91.3% · 2nd position</b><small>Maths 91 · English 90 · Science 93</small></div>
+<div class="pcard"><b>📚 Today's homework</b><small>Maths Ex 4.2 Q1–8 · English essay: My School</small></div>
+<div class="pcard"><b>📣 Winter vacation</b><small>School reopens Monday 28 December</small></div>
+</div></div></div></div>`,
+ai:()=>`
+<div class="grid3">
+${[["💳","Fee defaulter prediction","6 families are likely to pay late this month based on past pattern. A friendly reminder today usually recovers 70% before the due date.","Send reminders"],
+["✅","Attendance risk","9 students crossed 3 absences this month. Early parent contact prevents dropout — list is ready for class teachers.","View list"],
+["🏆","Result forecast","Class 10 board forecast: 88% average. Science needs one extra revision week to cross 90%.","Open plan"],
+["🧑‍🏫","Teacher workload","Miss Sana carries 28 periods — highest in school. Shifting 2 periods balances the department.","Balance load"],
+["🚀","Admission forecast","At the current inquiry rate, Classes 1–3 fill by mid-January. Open a second section waitlist now.","Open waitlist"],
+["🚌","Transport saving","Route 4 runs at 41% capacity. Merging with Route 5 saves an estimated Rs 38,000/month.","See routes"]].map(c=>`<div class="card"><div style="font-size:27px">${c[0]}</div><h3 style="margin:10px 0 6px">${c[1]}</h3><p class="hint" style="line-height:1.6">${c[2]}</p><button class="btn sm" style="margin-top:14px" onclick="toast('Done ✓ Added to your action list')">${c[3]}</button></div>`).join("")}
+</div>
+<div class="card ai"><h3>✨ Honest AI</h3><p class="hint" style="line-height:1.65;margin-top:7px">Insights come from your own school data — fees, attendance and results already inside SchoolDesk. No student data leaves the school, and every suggestion needs your approval before anything is sent.</p></div>`,
+ops:()=>`
+<div class="grid"><div class="card"><div class="head"><div><h3>Transport routes</h3><div class="hint">Live bus status · parents see arrival time</div></div><button class="btn sm" onclick="toast('Route update sent to parents ✓')">Notify Parents</button></div>
+${[["Route 1 — City Centre","42 students · On time","t-green","On time"],["Route 2 — Model Town","38 students · On time","t-green","On time"],["Route 4 — Canal Road","17 students · 12 min late","t-amber","Delayed"],["Route 5 — University Road","35 students · On time","t-green","On time"]].map(r=>`<div class="row"><span style="font-size:20px">🚌</span><div class="grow"><b>${r[0]}</b><small>${r[1]}</small></div><span class="tag ${r[2]}">${r[3]}</span></div>`).join("")}
+</div>
+<div class="card"><div class="head"><div><h3>Library</h3><div class="hint">4,820 books · barcode issue &amp; return</div></div><button class="btn ghost sm" onclick="toast('Scanner ready 📷')">Scan Book</button></div>
+${[["Issued today","63 books"],["Overdue","11 books · reminders sent"],["Most read","Urdu stories — Class 5"],["New arrivals","120 books added this month"]].map(r=>`<div class="row"><div class="grow"><b>${r[0]}</b><small>${r[1]}</small></div></div>`).join("")}
+</div></div>`,
+notices:()=>`
+<div class="grid"><div class="card"><div class="head"><div><h3>Send a notice</h3><div class="hint">WhatsApp + parent portal · delivered in minutes</div></div></div>
+<div class="field"><label>Send to</label><select id="noticeTo"><option>All parents (1,248)</option><option>Class 8 only</option><option>Fee defaulters (18)</option><option>All teachers (46)</option></select></div>
+<div class="field"><label>Message</label><input id="noticeMsg" value="School reopens Monday 28 December. Please send children in full winter uniform."></div>
+<button class="btn" onclick="toast('Notice sent ✓ Delivered to parents on WhatsApp')">Send on WhatsApp</button></div>
+<div class="card"><div class="head"><div><h3>Recent notices</h3><div class="hint">Delivery tracked per parent</div></div></div>
+${[["Winter vacation announced","1,248 delivered · 96% read","t-green"],["Fee reminder — December","18 delivered · 7 paid same day","t-blue"],["Parent–teacher meeting","Classes 6–8 · 412 delivered","t-vio"],["Route 4 delay alert","17 delivered · all read","t-amber"]].map(r=>`<div class="row"><div class="grow"><b>${r[0]}</b><small>${r[1]}</small></div><span class="tag ${r[2]}">Sent</span></div>`).join("")}
+</div></div>`
+};
+function renderNav(){
+ $("#nav").innerHTML=NAV.map(g=>`<h5>${g[0]}</h5>`+g[1].map(n=>`<button data-p="${n[0]}" onclick="go('${n[0]}')"><span class="ic">${n[1]}</span>${n[2]}${n[3]?`<span class="pill">${n[3]}</span>`:""}</button>`).join("")).join("");
+ $("#bottomnav").innerHTML=[["dash","▦","Home"],["students","👥","Students"],["attendance","✅","Attend"],["fees","💳","Fees"],["parents","📱","Parents"]].map(n=>`<button data-p="${n[0]}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("");
+ $("#roles").innerHTML=ROLES.map(r=>`<button class="${r==role?'on':''}" onclick="setRole('${r}')">${r} View</button>`).join("");
+}
+function setRole(r){role=r;renderNav();
+ if(r=="Parent")go("parents");else if(r=="Teacher")go("timetable");else if(r=="Accountant")go("fees");else go("dash");
+ toast(r+" view loaded ✓")}
+function go(p){
+ $("#pages").innerHTML=`<section class="page on">${PAGES[p]()}</section>`;
+ $("#pageTitle").textContent=TITLES[p][0];$("#pageSub").textContent=TITLES[p][1]+" · Demo data — Green Valley School";
+ document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p==p));
+ window.scrollTo({top:0});
+}
+function chip(el){el.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("on"));el.classList.add("on");toast(el.textContent+" loaded ✓")}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
+function modal(html){$("#modalBox").innerHTML=html;$("#modal").classList.add("on")}
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id=="modal")closeModal()});
+function profile(name,cls,att,fee,grade){modal(`<h3>${name}</h3><div class="hint">${cls} · Grade ${grade}</div>
+${[["Attendance this month",att],["Fee status",fee],["Guardian","Father · WhatsApp verified"],["Transport","Route 2 — Model Town"],["Last result","December test · position in class"],["Documents","B-Form ✓ · Photo ✓ · Previous result ✓"]].map(r=>`<div class="row"><div class="grow"><small>${r[0]}</small><b>${r[1]}</b></div></div>`).join("")}
+<div style="display:flex;gap:10px;margin-top:18px"><button class="btn" onclick="closeModal();toast('WhatsApp sent to guardian ✓')">WhatsApp Guardian</button><button class="btn ghost" onclick="closeModal()">Close</button></div>`)}
+function addStudent(){modal(`<h3>New Admission</h3><div class="hint">Student, guardian and fee plan in one form — challan generates automatically.</div>
+<div class="field"><label>Student name</label><input placeholder="e.g. Fatima Zahra"></div>
+<div class="field"><label>Class</label><select><option>Play Group</option><option>Class 1</option><option>Class 5</option><option>Class 8</option><option>Class 9</option></select></div>
+<div class="field"><label>Guardian WhatsApp</label><input placeholder="03xx xxxxxxx"></div>
+<div style="display:flex;gap:10px"><button class="btn" onclick="closeModal();toast('Admission saved ✓ ID card & challan ready')">Save Admission</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>`)}
+$("#globalSearch").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();if(!q)return;
+ const hit=STUDENTS.filter(s=>s[0].toLowerCase().includes(q));
+ if(hit.length){go("students");const b=$("#stuBody");if(b)b.innerHTML=studentRows(hit)}
+});
+renderNav();go((location.hash||"#dash").slice(1) in PAGES?(location.hash||"#dash").slice(1):"dash");
+</script></body></html>
