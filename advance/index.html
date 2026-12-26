@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SchoolDesk Advance v3.0 — Smart School Management</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230d9488%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3ES%3C/text%3E%3C/svg%3E">
+<title>SchoolDesk Advance v3.1 — Smart School Management</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230d9488%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3ES%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#eef2f7;--card:#fff;--ink:#0f1c2e;--mut:#64748b;--line:#e2e8f0;--teal:#0d9488;--blue:#2563eb;--vio:#7c3aed;--amber:#f59e0b;--rose:#e11d48;--green:#16a34a}
@@ -181,10 +181,35 @@ body.dark{--bg:#12111F;--card:#1E1D31;--ink:#F4F4FA;--mut:#A6A8BC;--line:#302F47
 .modal,.drawer{background:#19182DCC}.modal .box,.drawer .sheet{border-radius:18px}.field input,.field select{border-radius:12px}
 .toast{background:#19182D;border-radius:12px}
 @media(max-width:760px){.main{padding:16px 16px 96px}.kpis{gap:12px}.bottomnav{background:#19182DF5;border-radius:18px}.bottomnav button{color:#A6A8BC}.bottomnav button.on{color:#B8B2E8;background:#2B2750;border-radius:12px}}
+
+/* v3.1 audit fixes: timetable alignment, KPI nowrap, semantic colors, clipping, scrollbar */
+.neutral{color:var(--mut)}
+.kpi .num{white-space:nowrap;word-break:normal;overflow-wrap:normal;font-size:clamp(19px,2vw,30px)}
+.kpi .lab,.kpi .delta{word-break:normal;overflow-wrap:normal}
+.ttWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;padding-bottom:6px}
+.tt{grid-template-columns:repeat(6,minmax(104px,1fr));min-width:700px}
+.search{min-width:0}.search input{min-width:0;text-overflow:ellipsis}
+.search input::placeholder{text-overflow:ellipsis}
+.btn,.tag,.chips button,.roles button{white-space:nowrap}
+.card .head>button,.card .head>.btn{flex:0 0 auto}
+.chips{align-items:center}
+.tblWrap{margin:0;padding:0 2px 6px}
+.drawer .gridm button{min-width:0;line-height:1.25;text-align:center;overflow-wrap:normal;word-break:normal}
+.side{scrollbar-width:none;-ms-overflow-style:none}
+.side::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+ .kpi .num{font-size:clamp(18px,5.2vw,21px)}
+ .chips .btn{margin-left:0!important}
+ .drawer .gridm{gap:8px}
+ .drawer .gridm button{font-size:11.5px;padding:13px 4px}
+ .tblWrap table{min-width:560px}
+}
+@media(max-width:430px){.kpi .num{font-size:clamp(17px,5vw,20px)}}
+@media(max-width:760px){.tblWrap table.stuTable{min-width:500px}.stuTable td,.stuTable th{padding-left:6px;padding-right:6px}.stuTable .who{gap:7px}.stuTable .who .av{width:32px;height:32px;flex-basis:32px}}
 </style></head><body><svg width='0' height='0' style='position:absolute'><symbol id='i-cap' viewBox='0 0 24 24'><path d='M2 9l10-5 10 5-10 5z'/><path d='M6 11v5c0 1.5 12 1.5 12 0v-5'/><path d='M22 9v6'/></symbol><symbol id='i-grid' viewBox='0 0 24 24'><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></symbol><symbol id='i-users' viewBox='0 0 24 24'><circle cx='9' cy='8' r='3.5'/><path d='M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5'/><path d='M16 5a3.5 3.5 0 0 1 0 6.5M18.5 15.3c1.7.7 2.7 2.2 3 4.7'/></symbol><symbol id='i-check' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='m8 12.5 2.5 2.5L16 9.5'/></symbol><symbol id='i-card' viewBox='0 0 24 24'><rect x='2' y='5' width='20' height='14' rx='2'/><path d='M2 10h20M6 15h4'/></symbol><symbol id='i-trophy' viewBox='0 0 24 24'><path d='M7 4h10v5a5 5 0 0 1-10 0z'/><path d='M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v4M8 21h8M12 18v3'/></symbol><symbol id='i-cal' viewBox='0 0 24 24'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></symbol><symbol id='i-teacher' viewBox='0 0 24 24'><circle cx='12' cy='7' r='3.5'/><path d='M5 21c.8-4 3.6-6 7-6s6.2 2 7 6'/></symbol><symbol id='i-rocket' viewBox='0 0 24 24'><path d='M12 2c3 2 5 6 5 10l-5 5-5-5c0-4 2-8 5-10z'/><circle cx='12' cy='9' r='2'/><path d='M7 13l-3 1 2 3M17 13l3 1-2 3M10 20c.5 1 3.5 1 4 0'/></symbol><symbol id='i-phone' viewBox='0 0 24 24'><rect x='7' y='2' width='10' height='20' rx='2'/><path d='M11 18h2'/></symbol><symbol id='i-spark' viewBox='0 0 24 24'><path d='M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z'/><path d='M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z'/></symbol><symbol id='i-bus' viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M3 11h18M7 20v-3M17 20v-3'/><circle cx='7.5' cy='14' r='.5'/><circle cx='16.5' cy='14' r='.5'/></symbol><symbol id='i-mega' viewBox='0 0 24 24'><path d='m3 11 14-6v14L3 13z'/><path d='M7 13v5a2 2 0 0 0 4 0v-3.5M20 9a4 4 0 0 1 0 6'/></symbol><symbol id='i-bell' viewBox='0 0 24 24'><path d='M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z'/><path d='M10 21a2.2 2.2 0 0 0 4 0'/></symbol><symbol id='i-moon' viewBox='0 0 24 24'><path d='M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z'/></symbol><symbol id='i-search' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.8-3.8'/></symbol><symbol id='i-warn' viewBox='0 0 24 24'><path d='M12 3 2.5 20h19z'/><path d='M12 10v4M12 17.5v.5'/></symbol><symbol id='i-id' viewBox='0 0 24 24'><rect x='2' y='5' width='20' height='14' rx='2'/><circle cx='8' cy='11' r='2'/><path d='M5 17c.6-1.8 5.4-1.8 6 0M14 9h5M14 13h5'/></symbol><symbol id='i-family' viewBox='0 0 24 24'><circle cx='8' cy='8' r='3'/><circle cx='16.5' cy='9' r='2.5'/><path d='M3 20c.6-3.4 2.6-5 5-5s4.4 1.6 5 5M14.5 15.4c2.8-.3 5.3 1.3 6 4.6'/></symbol><symbol id='i-folder' viewBox='0 0 24 24'><path d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/></symbol><symbol id='i-x' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='m9 9 6 6M15 9l-6 6'/></symbol><symbol id='i-clock' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></symbol><symbol id='i-note' viewBox='0 0 24 24'><path d='M6 2h9l5 5v15H6z'/><path d='M14 2v6h6M9 13h6M9 17h6'/></symbol><symbol id='i-receipt' viewBox='0 0 24 24'><path d='M5 2h14v20l-2-1.5L15 22l-3-1.5L9 22l-2-1.5L5 22z'/><path d='M8 7h8M8 11h8'/></symbol><symbol id='i-book' viewBox='0 0 24 24'><path d='M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3z'/><path d='M4 18a3 3 0 0 1 3-3h13'/></symbol><symbol id='i-wave' viewBox='0 0 24 24'><path d='M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5v-1a1.5 1.5 0 0 1 3 0V10m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1c-3 0-4.5-1.2-6-4L3.6 12a1.6 1.6 0 0 1 2.7-1.6L7 12'/></symbol><symbol id='i-menu' viewBox='0 0 24 24'><path d='M4 6h16M4 12h16M4 18h16'/></symbol><symbol id='i-brief' viewBox='0 0 24 24'><rect x='2' y='7' width='20' height='13' rx='2'/><path d='M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20'/></symbol><symbol id='i-seat' viewBox='0 0 24 24'><path d='M6 3v10h12M6 13h13a2 2 0 0 1 0 4H6M6 21v-4M18 21v-4'/></symbol><symbol id='i-dotg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='6' fill='#16a34a' stroke='none'/></symbol></svg>
 <div class="app">
 <aside class="side">
- <div class="logo"><div class="mark">[[icon:cap]]</div><div><b>SchoolDesk</b><small>ADVANCE v3.0</small></div></div>
+ <div class="logo"><div class="mark">[[icon:cap]]</div><div><b>SchoolDesk</b><small>ADVANCE v3.1</small></div></div>
  <div class="school"><b>Green Valley School</b><small>Main Campus · Session 2026–27</small></div>
  <nav class="nav" id="nav"></nav>
  <div class="foot"><b>[[icon:spark]] AI Insights</b><p>Fee risk, weak attendance and result trends — spotted before they become problems.</p><button onclick="go('ai')">View insights</button></div>
@@ -192,7 +217,7 @@ body.dark{--bg:#12111F;--card:#1E1D31;--ink:#F4F4FA;--mut:#A6A8BC;--line:#302F47
 <main class="main">
  <div class="top">
   <div><h1 id="pageTitle">Good morning, Principal</h1><div class="sub" id="pageSub">Friday, 25 December 2026 · Here is your school at a glance</div></div>
-  <label class="search">[[icon:search]]<input id="globalSearch" placeholder="Search student, teacher, class…"></label>
+  <label class="search">[[icon:search]]<input id="globalSearch" placeholder="Search student…"></label>
   <button class="iconbtn" onclick="toast('3 new notices for parents')" title="Notifications">[[icon:bell]]<span class="dot"></span></button>
   <button class="iconbtn" onclick="document.body.classList.toggle('dark')" title="Dark mode">[[icon:moon]]</button>
   <div class="avatar">P</div>
@@ -231,7 +256,7 @@ dash:()=>`
 ${kpi("Total Students","1,248","▲ 6.2% this session","up","[[icon:users]]","#2563eb")}
 ${kpi("Present Today","94.3%","▲ 1.8% vs yesterday","up","[[icon:check]]","#0d9488")}
 ${kpi("Fee Collected · Dec","Rs 18.4L","82% of monthly target","up","[[icon:card]]","#7c3aed")}
-${kpi("Fee Defaulters","18","▼ 7 after WhatsApp reminder","down","[[icon:warn]]","#e11d48")}
+${kpi("Fee Defaulters","18","▼ 7 after WhatsApp reminder","up","[[icon:warn]]","#e11d48")}
 </div>
 <div class="grid"><div>
  <div class="card"><div class="head"><div><h3>Fee collection — last 7 months</h3><div class="hint">Challan, cash, JazzCash &amp; Easypaisa combined</div></div><button class="btn sm" onclick="go('fees')">Open fees</button></div>
@@ -252,7 +277,7 @@ ${kpi("Fee Defaulters","18","▼ 7 after WhatsApp reminder","down","[[icon:warn]
 students:()=>`
 <div class="chips">${["All Classes","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10"].map((c,i)=>`<button class="${i==0?'on':''}" onclick="chip(this)">${c}</button>`).join("")}<button class="btn sm" style="margin-left:auto" onclick="addStudent()">+ New Admission</button></div>
 <div class="card"><div class="head"><div><h3>Student directory</h3><div class="hint">1,248 students · tap Profile for guardian, fee, attendance &amp; result history</div></div><button class="btn ghost sm" onclick="toast('ID cards sent to print queue')">Print ID Cards</button></div>
-<div class="tblWrap"><table><tr><th>Student</th><th class="hideM">Attendance</th><th>Fee Status</th><th class="hideM">Grade</th><th></th></tr><tbody id="stuBody">${studentRows(STUDENTS)}</tbody></table></div></div>
+<div class="tblWrap"><table class="stuTable"><tr><th>Student</th><th class="hideM">Attendance</th><th>Fee Status</th><th class="hideM">Grade</th><th></th></tr><tbody id="stuBody">${studentRows(STUDENTS)}</tbody></table></div></div>
 <div class="grid3">
 ${[["[[icon:id]]","Digital ID Cards","QR card for gate entry, library and fee desk — print or send to parent phone."],["[[icon:family]]","Guardian & Siblings","One family view: all children, one fee total, one WhatsApp number."],["[[icon:folder]]","Documents Vault","B-Form, previous result and photos stored safely with each profile."]].map(c=>`<div class="card"><div style="font-size:26px">${c[0]}</div><h3 style="margin:9px 0 5px">${c[1]}</h3><p class="hint" style="line-height:1.55">${c[2]}</p></div>`).join("")}
 </div>`,
@@ -299,11 +324,11 @@ ${[["Urdu",86],["English",82],["Maths",78],["Science",80],["Islamiat",90],["Comp
 </div></div>`,
 timetable:()=>`
 <div class="card"><div class="head"><div><h3>Class 8-A — Weekly timetable</h3><div class="hint">Teacher clashes are checked automatically before saving</div></div><button class="btn sm" onclick="toast('Timetable published to teacher & parent apps ✓')">Publish</button></div>
-<div class="tt">${["Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="day">${d}</div>`).join("")}
+<div class="ttWrap"><div class="tt">${["Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="day">${d}</div>`).join("")}
 ${[["Maths","Miss Sana","c1"],["English","Miss Rabia","c2"],["Science","Miss Hina","c3"],["Urdu","Miss Farah","c4"],["Maths","Miss Sana","c1"],["Computer","Miss Areeba","c5"],
 ["English","Miss Rabia","c2"],["Maths","Miss Sana","c1"],["Islamiat","Miss Noor","c4"],["Science","Miss Hina","c3"],["Urdu","Miss Farah","c4"],["Sports","Miss Zainab","c3"],
 ["Science","Miss Hina","c3"],["Urdu","Miss Farah","c4"],["Maths","Miss Sana","c1"],["English","Miss Rabia","c2"],["Art","Miss Mahnoor","c5"],["Test","Class Teacher","c2"]].map(c=>`<div class="cell ${c[2]}"><b>${c[0]}</b>${c[1]}</div>`).join("")}
-</div></div>
+</div></div></div>
 <div class="grid3">${[["[[icon:spark]]","Auto substitute","Teacher absent? SchoolDesk suggests a free teacher for every period."],["[[icon:bell]]","Period bell","Bell rings automatically — no peon with a hand bell needed."],["[[icon:phone]]","In every pocket","Teachers and parents see today's periods on their phone."]].map(c=>`<div class="card"><div style="font-size:26px">${c[0]}</div><h3 style="margin:9px 0 5px">${c[1]}</h3><p class="hint" style="line-height:1.55">${c[2]}</p></div>`).join("")}</div>`,
 teachers:()=>`
 <div class="kpis">
@@ -448,7 +473,7 @@ function stuRows(list){const att=attToday();return list.length?list.map(s=>`<tr>
 PAGES.students=()=>{const classes=["All Classes",...new Set(DB.students.map(s=>s.cls))].sort((a,b)=>a=="All Classes"?-1:b=="All Classes"?1:a.localeCompare(b,undefined,{numeric:true}));
  return `<div class="chips">${classes.map(c=>`<button class="${c==classFilter?'on':''}" onclick="setClassFilter('${c}')">${c}</button>`).join("")}<button class="btn sm" style="margin-left:auto" onclick="addStudent()">+ New Admission</button></div>
 <div class="card"><div class="head"><div><h3>Student directory</h3><div class="hint">${DB.students.length} saved records · changes persist on this device · tap Profile to edit or delete</div></div><button class="btn ghost sm" onclick="printIdCards()">[[icon:id]] Print ID Cards</button></div>
-<div class="tblWrap"><table><tr><th>Student</th><th class="hideM">Attendance</th><th>Fee Status</th><th class="hideM">Grade</th><th></th></tr><tbody id="stuBody">${stuRows(filteredStudents())}</tbody></table></div></div>
+<div class="tblWrap"><table class="stuTable"><tr><th>Student</th><th class="hideM">Attendance</th><th>Fee Status</th><th class="hideM">Grade</th><th></th></tr><tbody id="stuBody">${stuRows(filteredStudents())}</tbody></table></div></div>
 <div class="grid3">${[["[[icon:id]]","Digital ID Cards","QR card for gate entry, library and fee desk — print or send to parent phone."],["[[icon:family]]","Guardian & Siblings","One family view: all children, one fee total, one WhatsApp number."],["[[icon:folder]]","Documents Vault","B-Form, previous result and photos stored safely with each profile."]].map(c=>`<div class="card"><div>${c[0]}</div><h3 style="margin:9px 0 5px">${c[1]}</h3><p class="hint" style="line-height:1.55">${c[2]}</p></div>`).join("")}</div>`};
 function setClassFilter(c){classFilter=c;go("students")}
 chip=function(el){setClassFilter(el.textContent.trim())};
@@ -541,7 +566,7 @@ PAGES.admissions=()=>`<div class="kpis">
  ${kpi("New Inquiries",DB.admissions.filter(a=>a.stage==0).length,"Saved pipeline","up","[[icon:rocket]]","#7c3aed")}
  ${kpi("Tests Scheduled",DB.admissions.filter(a=>a.stage==1).length,"Next stage ready","up","[[icon:note]]","#2563eb")}
  ${kpi("Admitted",DB.admissions.filter(a=>a.stage==3).length,"Session 2026–27","up","[[icon:cap]]","#0d9488")}
- ${kpi("Total Leads",DB.admissions.length,"Move cards forward below","down","[[icon:seat]]","#f59e0b")}</div>
+ ${kpi("Total Leads",DB.admissions.length,"Move cards forward below","neutral","[[icon:seat]]","#f59e0b")}</div>
  <div style="margin-bottom:14px"><button class="btn" onclick="addLead()">+ New Inquiry</button></div>
  <div class="pipe">${STAGES.map((st,i)=>`<div class="col"><h4>${st}<span class="tag" style="background:${STAGE_C[i]}22;color:${STAGE_C[i]}">${DB.admissions.filter(a=>a.stage==i).length}</span></h4>
  ${DB.admissions.filter(a=>a.stage==i).map(l=>`<div class="lead"><b>${esc(l.name)}</b><small>${esc(l.detail)}</small>
@@ -597,6 +622,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(t=="Send Report Cards")pushNotice("Report cards sent","Class 8-A · parents notified","t-blue");
  if(t=="Publish")pushNotice("Timetable published","Teacher & parent apps updated","t-vio");
  if(t=="Notify Parents")pushNotice("Transport update sent","Route parents notified","t-amber")},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawer()}});
 renderNav();
 document.querySelectorAll(".iconbtn")[1].onclick=()=>{document.body.classList.toggle("dark");DB.dark=document.body.classList.contains("dark");save();toast(DB.dark?"Dark mode on":"Light mode on")};
 $("#globalSearch").addEventListener("input",e=>{searchQ=e.target.value.trim().toLowerCase();
